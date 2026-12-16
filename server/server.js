@@ -2,25 +2,35 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import connectDB from "./config/db.js";
+import applicationRoutes from "./routes/applicationRoutes.js";
 
 dotenv.config();
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Test route
+// Root route
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "JobTrack API is running!"
+    message: "ApplyTrack API is running!"
   });
 });
 
+// Application routes
+app.use("/api/applications", applicationRoutes);
+
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer();
