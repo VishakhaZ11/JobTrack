@@ -1,70 +1,66 @@
 # JobTrack – Job Application Tracker
 
-A MERN stack web application that helps job seekers organize, track, and manage their job applications in one place.
+## Live Demo
 
-JobTrack provides a centralized dashboard where users can record job applications, monitor their application status, update details, and search through their application history.
+- **Frontend:** https://job-track-smoky.vercel.app/
+- **Backend API:** https://jobtrack-jkjh.onrender.com/api/applications
+- **GitHub Repository:** https://github.com/VishakhaZ11/JobTrack
 
-## 1. Problem Statement
+## About the Project
 
-Job seekers often apply to multiple companies and find it difficult to remember application details, interview schedules, and application statuses.
+JobTrack is a full-stack MERN application designed to help users organize and track their job applications in one place.
 
-JobTrack addresses this problem by providing a simple application management system that keeps job-related information organized and easily accessible.
+It provides a dashboard to monitor application progress, manage job details, search for opportunities, and track application statuses.
 
-## 2. Features
+## Features
 
-- **Dashboard:** View total applications, interviews, and offers.
-- **Add Applications:** Record company name, job role, location, job type, application date, salary, job link, status, and notes.
-- **Edit Applications:** Update previously saved application details.
-- **Delete Applications:** Remove applications that are no longer needed.
-- **Search:** Search applications by company name, job role, or location.
-- **Status Filtering:** Filter applications by Applied, Assessment, Interview, Selected, or Rejected.
-- **Database Integration:** Store application records in MongoDB Atlas.
-- **Validation:** Validate required fields and job links before submission.
-- **Error Handling:** Display appropriate error and success messages.
-- **Responsive UI:** Dashboard layout adapts to smaller screens.
+- Dashboard displaying total applications, interviews, and offers.
+- Add new job applications.
+- Edit existing application details.
+- Delete applications with confirmation.
+- Search by company name, role, or location.
+- Filter applications by status.
+- Track job type, application date, salary, job link, and notes.
+- Form validation and error handling.
+- Responsive user interface.
+- Persistent data storage using MongoDB Atlas.
 
-## 3. Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| MongoDB Atlas | Cloud database |
-| Express.js | Backend API framework |
-| React.js | Frontend user interface |
-| Node.js | Backend runtime |
-| Mongoose | MongoDB object modelling |
-| Axios | HTTP requests between frontend and backend |
+| React.js | Frontend UI |
 | Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modeling |
+| Axios | Frontend API requests |
 | CSS | Styling and responsive layout |
+| Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
 | Code0 | AI-assisted development |
 
-## 4. Application Architecture
-
-JobTrack follows a client-server architecture.
+## Architecture
 
 ```text
-                  JobTrack
+                 React Frontend
                      |
-          +----------+----------+
-          |                     |
-      React.js              Express.js
-      Frontend               Backend
-          |                     |
-          |                  REST APIs
-          |                     |
-        Axios  ------------> Node.js
-                                |
-                             Mongoose
-                                |
-                          MongoDB Atlas
+                  Axios
+                     |
+               Express REST API
+                     |
+                  Mongoose
+                     |
+                MongoDB Atlas
 ```
 
-### Project Structure
+## Project Structure
 
 ```text
 JobTrack/
-│
 ├── client/
-│   ├── public/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
@@ -78,48 +74,51 @@ JobTrack/
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
-│   ├── .env
 │   ├── server.js
-│   └── package.json
+│   ├── package.json
+│   └── .env
 │
+├── CODE0_USAGE.md
 └── README.md
 ```
 
-## 5. Installation and Setup
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/applications` | Retrieve all applications |
+| POST | `/api/applications` | Create an application |
+| PUT | `/api/applications/:id` | Update an application |
+| DELETE | `/api/applications/:id` | Delete an application |
+
+## Run Locally
 
 ### Prerequisites
 
 - Node.js and npm
 - MongoDB Atlas account
 - Git
-- Visual Studio Code
 
-### Step 1: Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/VishakhaZ11/JobTrack.git
 cd JobTrack
 ```
 
-### Step 2: Set Up the Backend
-
-Navigate to the server directory:
+### 2. Setup the backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder.
-
-Add the following configuration:
+Create a `.env` file inside the `server` folder:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_atlas_connection_string
 ```
-
-Replace the MongoDB URI with your own Atlas connection string. Never commit your `.env` file or expose database credentials publicly.
 
 Start the backend:
 
@@ -127,144 +126,66 @@ Start the backend:
 npm run dev
 ```
 
-The backend runs at:
+### 3. Setup the frontend
 
-```text
-http://localhost:5000
-```
-
-### Step 3: Set Up the Frontend
-
-Open another terminal and navigate to the client directory:
+Open another terminal:
 
 ```bash
 cd client
 npm install
-```
-
-Start the React development server:
-
-```bash
 npm run dev
 ```
 
-Open the URL displayed by Vite, usually:
+Open the local Vite URL shown in the terminal, usually:
 
-```text
 http://localhost:5173
-```
 
-## 6. API Endpoints
+## Testing
 
-Base URL:
+The following workflows were manually tested:
 
-```text
-http://localhost:5000/api/applications
-```
+- Fetching application records from MongoDB.
+- Adding new job applications.
+- Editing application details.
+- Deleting applications.
+- Searching by company, role, and location.
+- Filtering applications by status.
+- Checking form validation and API responses.
+- Testing the deployed frontend with the deployed backend.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Retrieve all applications |
-| POST | `/` | Add a new application |
-| PUT | `/:id` | Update an existing application |
-| DELETE | `/:id` | Delete an application |
+## AI-Assisted Development Experience
 
-### Application Data
+Code0 was used during development as an AI coding assistant through the VS Code extension.
 
-Each application can contain:
+### Development Activities
 
-- Company name
-- Job role
-- Location
-- Job type
-- Application status
-- Application date
-- Salary
-- Job link
-- Notes
+1. **Repository Understanding:** Used Code0 to review the project structure and understand the existing React and backend setup.
+2. **Frontend Development:** Used AI assistance while implementing application management functionality and dashboard components.
+3. **Debugging and Refinement:** Used Code0 to help investigate UI and implementation issues, then manually checked the changes in the browser.
+4. **Feature Integration:** Used Code0 to assist with integrating frontend API requests with the Express backend and MongoDB data flow.
 
-## 7. Testing and Debugging
+All generated or suggested changes were reviewed, tested, and verified during development.
 
-The major application workflows were manually tested during development.
+## Known Limitations
 
-| Test | Expected Result |
-|---|---|
-| Fetch applications | Existing records are displayed |
-| Add application | New record is saved in MongoDB |
-| Edit application | Updated details are reflected |
-| Delete application | Selected record is removed |
-| Search | Matching records are displayed |
-| Status filtering | Records are filtered by status |
-| Required field validation | Empty required fields are rejected |
-| Job link validation | Invalid links are rejected |
-| Database/API error | Appropriate error message is displayed |
+- The application does not currently include user authentication.
+- Applications are stored in a shared database rather than separated by user accounts.
+- Search and status filtering are performed on the frontend.
+- Automated unit and integration test suites are not yet implemented.
+- The backend uses a free hosting service that may take time to respond after inactivity.
 
-The CRUD operations were also verified against the MongoDB Atlas database.
+## Future Enhancements
 
-## 8. AI Development Experience – Code0
+- User authentication and personal dashboards.
+- Automated testing.
+- Application reminders and interview scheduling.
+- Data visualization and analytics.
+- Export applications to CSV or PDF.
 
-Code0 VS Code Extension was used as an AI-assisted development tool during the development of JobTrack.
-
-The following activities describe how it was used:
-
-### Activity 1: Repository Understanding
-
-- **Task:** Analyze the existing project structure and understand the frontend and backend implementation.
-- **How Code0 helped:** Assisted in reviewing the repository structure, identifying important files, and understanding the existing setup.
-- **Independent verification:** Reviewed the project files and checked the application structure in VS Code.
-- **Outcome:** Improved understanding of the MERN project architecture.
-
-### Activity 2: React Component Development
-
-- **Task:** Assist with the development and organization of the dashboard interface.
-- **How Code0 helped:** Assisted in generating and reviewing React component code.
-- **Independent verification:** Ran the frontend and checked the dashboard layout and functionality in the browser.
-- **Outcome:** Helped understand React component structure and UI implementation.
-
-### Activity 3: Frontend Debugging and Refactoring
-
-- **Task:** Review frontend code and identify implementation issues.
-- **How Code0 helped:** Assisted in analyzing and modifying React and CSS code.
-- **Independent verification:** Compared the changes with the working implementation and tested the interface. Changes that introduced regressions were not retained.
-- **Outcome:** Reinforced the importance of reviewing AI-generated code and testing changes before accepting them.
-
-### Activity 4: Feature Integration and Testing
-
-- **Task:** Review the implementation of application management features.
-- **How Code0 helped:** Supported code analysis and development during the implementation process.
-- **Independent verification:** Tested adding, editing, deleting, searching, and filtering applications through the browser and checked database updates.
-- **Outcome:** Helped validate the application workflows and understand the frontend-backend interaction.
-
-**Reflection:** Code0 was used as a development assistant rather than a replacement for independent implementation and testing. All important functionality was checked in the running application.
-
-
-## 9. Known Limitations
-
-- User authentication and individual user accounts are not currently implemented.
-- The application is intended for individual job application tracking rather than multi-user access.
-- Search and status filtering are performed on the applications currently fetched by the frontend.
-- Automated test suites have not yet been added; the major workflows were manually tested.
-- A live deployment is not currently included.
-
-## 10. Future Enhancements
-
-- User registration and login.
-- Interview date reminders.
-- Dashboard analytics and application statistics.
-- Pagination for large application lists.
-- Export application records to CSV or PDF.
-- Live deployment.
-
-## 11. Author
+## Author
 
 **Vishakha Zore**
 
 MCA Student | Indira College of Engineering and Management
 
-GitHub: [VishakhaZ11](https://github.com/VishakhaZ11)
-
----
-
-**Project:** JobTrack – Job Application Tracker
-
-**Developed using:** MongoDB, Express.js, React.js and Node.js.
+GitHub: https://github.com/VishakhaZ11
